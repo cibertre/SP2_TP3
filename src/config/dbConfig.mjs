@@ -1,5 +1,9 @@
 import mongoose from 'mongoose';
 
+import { setServers } from 'node:dns/promises';
+
+setServers(["1.1.1.1", "8.8.8.8"]);
+
 export async function connectDB(){
     try {
         await mongoose.connect('mongodb+srv://grupo-27:grupo-27@cluster0.blryo.mongodb.net/NodeMod3Cohorte5');
